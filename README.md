@@ -1,5 +1,7 @@
 # Plant Sanctuary
 
+**Live demo:** https://plant-sanctuary.vercel.app
+
 E-commerce site for plants and plant care. Built with Next.js, connects to Django CRM backend.
 
 ## Features
@@ -57,3 +59,13 @@ Before running, ensure the Plant Sanctuary company is registered in Django CRM:
 - `npm run build` - Build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
+
+## Deployment and CI
+
+- Deployed on Vercel (https://plant-sanctuary.vercel.app). `vercel.json` sets the build command to `npm run lint && npm run test && npm run build`, so lint and unit tests must pass for a deploy to succeed.
+- GitHub Actions (`.github/workflows/test.yml`) runs `npm ci`, `npm run lint` and `npm run test` on pushes and pull requests to `main`.
+- Cypress end-to-end specs live in `cypress/e2e` (`npm run test:e2e`, needs the backend running); see `TESTING.md`.
+
+## Environment
+
+Copy `env-template.txt` to `.env.local`. Real `.env*` files are git-ignored; only the example files are committed. `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_COMPANY_SLUG` are the settings that matter for a normal run.
