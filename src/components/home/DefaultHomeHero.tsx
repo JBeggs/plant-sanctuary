@@ -1,7 +1,7 @@
-import Link from 'next/link'
-import { BookOpen, Home, Leaf, Sprout } from 'lucide-react'
 import SafeImage from '@/components/media/SafeImage'
 import type { Company } from '@/lib/company-shared'
+import { STOREFRONT } from '@/lib/storefront-copy'
+import HomeHeroActions from '@/components/home/HomeHeroActions'
 
 const HERO_SECTION_LAYOUT =
   'relative overflow-hidden flex flex-col justify-center min-h-[24rem] sm:min-h-[28rem] md:min-h-[32rem]'
@@ -24,35 +24,16 @@ export default function DefaultHomeHero({ company }: { company: Company }) {
 
       <div className="relative container-wide py-20 md:py-28 text-on-brand w-full">
         <div className="max-w-3xl">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-playfair mb-6">
-            {company.name}
-          </h1>
-          {company.tagline ? (
-            <p className="text-base md:text-lg uppercase tracking-[0.2em] text-on-brand-muted mb-4">
-              {company.tagline}
-            </p>
-          ) : null}
-          <p className="text-xl text-on-brand-muted mb-8">
-            {company.description}
+          <p className="text-base md:text-lg uppercase tracking-[0.2em] text-on-brand-muted mb-4">
+            {STOREFRONT.tagline}
           </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/products" className="btn bg-forest-accent text-text-inverse hover:bg-forest-accent-dark">
-              <Leaf className="w-5 h-5 mr-2" />
-              Shop Plants
-            </Link>
-            <Link href="/products?tags=indoor" className="btn btn-hero-chip">
-              <Home className="w-5 h-5 mr-2" />
-              Indoor
-            </Link>
-            <Link href="/products?tags=succulents" className="btn btn-hero-chip">
-              <Sprout className="w-5 h-5 mr-2" />
-              Succulents
-            </Link>
-            <Link href="/articles" className="btn btn-hero-chip">
-              <BookOpen className="w-5 h-5 mr-2" />
-              Care Guides
-            </Link>
-          </div>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-playfair mb-6">
+            {STOREFRONT.heroHeadline}
+          </h1>
+          <p className="text-lg md:text-xl text-on-brand-muted mb-8 max-w-2xl leading-relaxed">
+            {STOREFRONT.heroSubheadline}
+          </p>
+          <HomeHeroActions />
         </div>
       </div>
     </section>

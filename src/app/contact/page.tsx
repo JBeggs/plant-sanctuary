@@ -1,5 +1,6 @@
 import { serverNewsApi } from '@/lib/api-server'
 import { resolvePublicContactEmail } from '@/lib/platform-contact-email'
+import { SITE_CONTACT } from '@/lib/site-contact'
 import PageHero from '@/components/hero/PageHero'
 import ContactForm from './ContactForm'
 
@@ -41,7 +42,11 @@ async function getContactData() {
   } catch (error) {
     console.error('Error fetching contact data:', error)
     return {
-      contact: { email: '', phone: '', address: '' },
+      contact: {
+        email: SITE_CONTACT.email,
+        phone: `${SITE_CONTACT.phoneDisplay} (${SITE_CONTACT.phoneE164})`,
+        address: SITE_CONTACT.address,
+      },
       businessHours: {},
     }
   }

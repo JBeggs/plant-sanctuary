@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { BookOpen, Home, Leaf, Sprout } from 'lucide-react'
 import SafeImage from '@/components/media/SafeImage'
 import type { PageHero } from '@/lib/page-hero'
 import type { Company } from '@/lib/company-shared'
+import { STOREFRONT } from '@/lib/storefront-copy'
+import HomeHeroActions from '@/components/home/HomeHeroActions'
 
 const HERO_SECTION_LAYOUT =
   'relative overflow-hidden flex flex-col justify-center min-h-[24rem] sm:min-h-[28rem] md:min-h-[32rem]'
@@ -10,7 +11,7 @@ const HERO_SECTION_LAYOUT =
 export default function PageHeroView({
   hero,
   pageSlug,
-  company,
+  company: _company,
 }: {
   hero: PageHero
   pageSlug: string
@@ -19,10 +20,9 @@ export default function PageHeroView({
   const isHome = pageSlug === 'home'
   const hasCta = Boolean(hero.ctaLabel && hero.ctaHref)
 
-  const heading =
-    (isHome && (hero.title?.trim() || company?.name)) ||
-    (!isHome && hero.title?.trim()) ||
-    null
+  const heading = isHome
+    ? STOREFRONT.heroHeadline
+    : hero.title?.trim() || null
 
   return (
     <section className={HERO_SECTION_LAYOUT}>
@@ -41,63 +41,47 @@ export default function PageHeroView({
 
       <div className="relative container-wide py-24 md:py-32 text-on-brand w-full">
         <div className="max-w-2xl">
-          {heading && (
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-playfair mb-4">{heading}</h1>
-          )}
-
-          {isHome && company ? (
-            hero.subtitle?.trim() ? (
-              <p className="text-lg md:text-xl text-on-brand-muted mb-8 max-w-xl">{hero.subtitle}</p>
-            ) : (
-              <>
-                {company.tagline && (
-                  <p className="text-base md:text-lg uppercase tracking-[0.25em] text-on-brand-muted mb-6">
-                    {company.tagline}
-                  </p>
+          {isHome ? (
+            <>
+              <p className="text-base md:text-lg uppercase tracking-[0.25em] text-on-brand-muted mb-6">
+                {STOREFRONT.tagline}
+              </p>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-playfair mb-4">
+                {heading}
+              </h1>
+              <p className="text-lg md:text-xl text-on-brand-muted mb-8 max-w-xl leading-relaxed">
+                {STOREFRONT.heroSubheadline}
+              </p>
+              <div className="flex flex-col gap-4">
+                {hasCta && (
+                  <div>
+                    <Link href={hero.ctaHref!} className="btn btn-hero-chip text-base px-6 py-3 min-h-11 inline-flex">
+                      {hero.ctaLabel}
+                    </Link>
+                  </div>
                 )}
-                {company.description && (
-                  <p className="text-lg md:text-xl text-on-brand-muted mb-8 max-w-xl">{company.description}</p>
-                )}
-              </>
-            )
+                <HomeHeroActions />
+              </div>
+            </>
           ) : (
-            hero.subtitle?.trim() && (
-              <p className="text-lg md:text-xl text-on-brand-muted mb-8 max-w-xl">{hero.subtitle}</p>
-            )
-          )}
-
-          {isHome && (
-            <div className="flex flex-wrap gap-4">
-              {hasCta && (
-                <Link href={hero.ctaHref!} className="btn btn-hero-chip text-base px-6 py-3">
-                  {hero.ctaLabel}
-                </Link>
+            <>
+              {heading && (
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-playfair mb-4">{heading}</h1>
               )}
-              <Link href="/products" className="btn bg-forest-accent text-text-inverse hover:bg-forest-accent-dark text-base px-6 py-3">
-                <Leaf className="w-5 h-5 mr-2" />
-                Shop Plants
-              </Link>
-              <Link href="/products?tags=indoor" className="btn btn-hero-chip text-base px-6 py-3">
-                <Home className="w-5 h-5 mr-2" />
-                Indoor
-              </Link>
-              <Link href="/products?tags=succulents" className="btn btn-hero-chip text-base px-6 py-3">
-                <Sprout className="w-5 h-5 mr-2" />
-                Succulents
-              </Link>
-              <Link href="/articles" className="btn btn-hero-chip text-base px-6 py-3">
-                <BookOpen className="w-5 h-5 mr-2" />
-                Care Guides
-              </Link>
-            </div>
-          )}
-
-          {!isHome && hasCta && (
-            <div className="flex flex-wrap gap-4">
-              <Link href={hero.ctaHref!} className="btn bg-forest-accent text-text-inverse hover:bg-forest-accent-dark text-base px-6 py-3">
-                {hero.ctaLabel}
-              </Link>
-            </div>
+              {hero.subtitle?.trim() && (
+                <p className="text-lg md:text-xl text-on-brand-muted mb-8 max-w-xl">{hero.subtitle}</p>
+              )}
+              {hasCta && (
+                <div className="flex flex-wrap gap-4">
+                  <Link
+                    href={hero.ctaHref!}
+                    className="btn bg-forest-accent text-text-inverse hover:bg-forest-accent-dark text-base px-6 py-3 min-h-11"
+                  >
+                    {hero.ctaLabel}
+                  </Link>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

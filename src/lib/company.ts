@@ -1,5 +1,7 @@
 import { unstable_cache } from 'next/cache'
 import { normaliseLogoUrl } from './image-utils'
+import { SITE_CONTACT, SITE_CONTACT_FOOTER_PHONE } from './site-contact'
+import { STOREFRONT } from './storefront-copy'
 import { FALLBACK_COMPANY, companyMonogram, type Company } from './company-shared'
 import { getSiteSettingsMap } from './site-settings'
 import { resolvePublicContactEmail } from './platform-contact-email'
@@ -18,15 +20,16 @@ async function fetchCompanyUncached(): Promise<Company> {
     const map = await getSiteSettingsMap()
     return {
       name: coerceString(map.site_name) || FALLBACK_COMPANY.name,
-      tagline: coerceString(map.site_tagline) || FALLBACK_COMPANY.tagline,
-      description: coerceString(map.site_description) || FALLBACK_COMPANY.description,
+      tagline: coerceString(map.site_tagline) || STOREFRONT.tagline,
+      description: coerceString(map.site_description) || STOREFRONT.footerDescription,
       logoUrl: normaliseLogoUrl(map.site_logo),
       heroImageUrl: normaliseLogoUrl(map.hero_image ?? map.site_hero),
       ogImageUrl: normaliseLogoUrl(map.og_image ?? map.site_og_image),
       contact: {
-        email: resolvePublicContactEmail(coerceString(map.contact_email), map),
-        phone: coerceString(map.contact_phone),
-        address: coerceString(map.contact_address),
+        email:
+          resolvePublicContactEmail(coerceString(map.contact_email), map) || SITE_CONTACT.email,
+        phone: coerceString(map.contact_phone) || SITE_CONTACT_FOOTER_PHONE,
+        address: coerceString(map.contact_address) || SITE_CONTACT.address,
       },
       social: {
         facebook: coerceString(map.social_facebook),
