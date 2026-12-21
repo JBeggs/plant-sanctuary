@@ -5,6 +5,7 @@ import { Leaf, Filter, Search } from 'lucide-react'
 import AdminActions from '@/components/products/AdminActions'
 import ProductCard from '@/components/products/ProductCard'
 import PageHero from '@/components/hero/PageHero'
+import { CATALOG_CATEGORIES } from '@/lib/storefront-copy'
 
 interface ApiCategory {
   id: string
@@ -82,20 +83,24 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 All
               </Link>
               <Link
-                href="/products?tags=indoor"
+                href={`/products?category=${CATALOG_CATEGORIES.indoorPlants}`}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  selectedTag === 'indoor' ? 'bg-forest-primary text-text-inverse' : 'bg-surface-raised text-text hover:bg-border'
+                  selectedCategory?.slug === CATALOG_CATEGORIES.indoorPlants
+                    ? 'bg-forest-primary text-text-inverse'
+                    : 'bg-surface-raised text-text hover:bg-border'
                 }`}
               >
-                Indoor
+                Indoor Plants
               </Link>
               <Link
-                href="/products?tags=succulents"
+                href={`/products?category=${CATALOG_CATEGORIES.succulentsCacti}`}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  selectedTag === 'succulents' ? 'bg-forest-primary text-text-inverse' : 'bg-surface-raised text-text hover:bg-border'
+                  selectedCategory?.slug === CATALOG_CATEGORIES.succulentsCacti
+                    ? 'bg-forest-primary text-text-inverse'
+                    : 'bg-surface-raised text-text hover:bg-border'
                 }`}
               >
-                Succulents
+                Succulents &amp; Cacti
               </Link>
               {categories.map((cat) => (
                 <Link

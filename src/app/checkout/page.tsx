@@ -150,6 +150,10 @@ export default function CheckoutPage() {
     }
   }
 
+  const orderTotal = getCartOrderTotal(cart)
+  const belowMinimum = isBelowMinimumOrderTotal(orderTotal)
+  const isHighValueOrder = orderTotal > 2000
+
   if (loading) {
     return (
       <div className="min-h-screen bg-forest-background py-12">
@@ -350,14 +354,23 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
+                {belowMinimum && (
+                  <p
+                    className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+                    role="alert"
+                  >
+                    {minimumOrderErrorMessage()}
+                  </p>
+                )}
+
                 {/* Payment Button */}
                 <button
                   type="submit"
-                  disabled={processing}
+                  disabled={processing || belowMinimum}
                   data-cy="checkout-submit"
-                  className="btn btn-primary w-full mt-6 py-3"
+                  className="btn btn-primary w-full mt-6 py-3 min-h-11"
                 >
-                  {Number(cart?.total || cart?.subtotal || 0) > 2000 ? (
+                  {isHighValueOrder ? (
                     <>
                       <Phone className="w-5 h-5 mr-2" />
                       {processing ? 'Processing...' : 'Place Order'}

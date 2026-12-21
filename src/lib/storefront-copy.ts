@@ -1,3 +1,10 @@
+/** Live catalog category slugs from the Django backend. */
+export const CATALOG_CATEGORIES = {
+  indoorPlants: 'indoor-plants',
+  succulentsCacti: 'succulents-cacti',
+  plantPotCombos: 'plant-pot-combos',
+} as const
+
 /** Approved drop-in storefront copy. */
 export const STOREFRONT = {
   tagline: 'Plants & pots, delivered across South Africa',
@@ -6,7 +13,7 @@ export const STOREFRONT = {
     'Indoor plants, succulents, cacti and plant & pot combos, packed courier-safe and sent nationwide. Delivery is included in the price, so the price you see is the price you pay.',
   ctaShopPlants: 'Shop Plants',
   ctaShopCombos: 'Shop Plant & Pot Combos',
-  combosProductsHref: '/products?category=plant-pot-combos',
+  combosProductsHref: `/products?category=${CATALOG_CATEGORIES.plantPotCombos}`,
   footerDescription: 'Plants & pots, delivered across South Africa.',
   aboutParagraph:
     'Plant Sanctuary sells easy-care indoor plants, succulents, cacti and plant & pot combos, delivered by courier anywhere in South Africa. Every price includes delivery. You can also arrange collection in Broederstroom, near Hartbeespoort and Brits. Need help choosing a plant or checking an order? Email django.python.pro@gmail.com or WhatsApp 072 523 5515.',

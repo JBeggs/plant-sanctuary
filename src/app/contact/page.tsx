@@ -1,6 +1,10 @@
 import { serverNewsApi } from '@/lib/api-server'
 import { resolvePublicContactEmail } from '@/lib/platform-contact-email'
-import { SITE_CONTACT } from '@/lib/site-contact'
+import { SITE_CONTACT, SITE_CONTACT_FOOTER_PHONE } from '@/lib/site-contact'
+import {
+  resolvePublicContactAddress,
+  resolvePublicContactPhone,
+} from '@/lib/normalize-contact'
 import PageHero from '@/components/hero/PageHero'
 import ContactForm from './ContactForm'
 
@@ -31,11 +35,13 @@ async function getContactData() {
         else hoursFormatted[day] = ''
       }
     }
+    const phone = resolvePublicContactPhone(settingsMap.contact_phone)
+    const address = resolvePublicContactAddress(settingsMap.contact_address)
     return {
       contact: {
         email: resolvePublicContactEmail(settingsMap.contact_email || '', settingsMap),
-        phone: settingsMap.contact_phone || '',
-        address: settingsMap.contact_address || '',
+        phone,
+        address,
       },
       businessHours: hoursFormatted,
     }
@@ -44,7 +50,7 @@ async function getContactData() {
     return {
       contact: {
         email: SITE_CONTACT.email,
-        phone: `${SITE_CONTACT.phoneDisplay} (${SITE_CONTACT.phoneE164})`,
+        phone: SITE_CONTACT_FOOTER_PHONE,
         address: SITE_CONTACT.address,
       },
       businessHours: {},

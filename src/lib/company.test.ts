@@ -32,6 +32,18 @@ describe('getCompany', () => {
     vi.mocked(getSiteSettingsMap).mockReset()
   })
 
+  it('falls back to SITE_CONTACT when phone blank and address is ZA', async () => {
+    vi.mocked(getSiteSettingsMap).mockResolvedValue({
+      site_name: 'Plant Sanctuary',
+      contact_phone: '',
+      contact_address: 'ZA',
+    })
+
+    const company = await getCompany()
+    expect(company.contact.phone).toContain('072 523 5515')
+    expect(company.contact.address).toContain('Broederstroom')
+  })
+
   it('reads site_logo for header/footer branding', async () => {
     vi.mocked(getSiteSettingsMap).mockResolvedValue({
       site_name: 'Green House',

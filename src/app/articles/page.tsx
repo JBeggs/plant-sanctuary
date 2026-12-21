@@ -79,7 +79,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
             Stories & Inspiration
           </h1>
           <p className="text-lg text-green-100">
-            Tips, guides, and behind-the-scenes from the world of vintage and modern treasures
+            Plant care tips, delivery updates, and stories from Plant Sanctuary
           </p>
         </div>
       </section>

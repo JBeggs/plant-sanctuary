@@ -7,7 +7,7 @@ import { ArrowRight, Home, Leaf, Sprout, Package } from 'lucide-react'
 import PageHero from '@/components/hero/PageHero'
 import DefaultHomeHero from '@/components/home/DefaultHomeHero'
 import TrustStrip from '@/components/home/TrustStrip'
-import { STOREFRONT } from '@/lib/storefront-copy'
+import { CATALOG_CATEGORIES, STOREFRONT } from '@/lib/storefront-copy'
 
 async function getHomeData() {
   try {
@@ -15,19 +15,19 @@ async function getHomeData() {
       serverEcommerceApi.products.list({ is_active: true }),
       serverEcommerceApi.products.list({
         is_active: true,
-        tags: 'indoor',
+        category: CATALOG_CATEGORIES.indoorPlants,
         exclude_featured: true,
         page_size: 20,
       }),
       serverEcommerceApi.products.list({
         is_active: true,
-        tags: 'succulents',
+        category: CATALOG_CATEGORIES.succulentsCacti,
         exclude_featured: true,
         page_size: 20,
       }),
       serverEcommerceApi.products.list({
         is_active: true,
-        category: 'plant-pot-combos',
+        category: CATALOG_CATEGORIES.plantPotCombos,
         page_size: 20,
       }),
     ])
@@ -240,7 +240,7 @@ export default async function HomePage() {
         products={indoorProducts}
         title={categories.indoor.title}
         intro={categories.indoor.intro}
-        viewAllHref="/products?tags=indoor"
+        viewAllHref={`/products?category=${CATALOG_CATEGORIES.indoorPlants}`}
         btnVariant="primary"
         tagLabel="Indoor"
         tagIcon={<Home className="w-3 h-3" />}
@@ -250,7 +250,7 @@ export default async function HomePage() {
         products={succulentsProducts}
         title={categories.succulents.title}
         intro={categories.succulents.intro}
-        viewAllHref="/products?tags=succulents"
+        viewAllHref={`/products?category=${CATALOG_CATEGORIES.succulentsCacti}`}
         btnVariant="secondary"
         tagLabel="Succulents"
         tagIcon={<Sprout className="w-3 h-3" />}

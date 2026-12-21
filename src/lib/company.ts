@@ -5,6 +5,10 @@ import { STOREFRONT } from './storefront-copy'
 import { FALLBACK_COMPANY, companyMonogram, type Company } from './company-shared'
 import { getSiteSettingsMap } from './site-settings'
 import { resolvePublicContactEmail } from './platform-contact-email'
+import {
+  resolvePublicContactAddress,
+  resolvePublicContactPhone,
+} from './normalize-contact'
 
 export { FALLBACK_COMPANY, companyMonogram }
 export type { Company }
@@ -28,8 +32,8 @@ async function fetchCompanyUncached(): Promise<Company> {
       contact: {
         email:
           resolvePublicContactEmail(coerceString(map.contact_email), map) || SITE_CONTACT.email,
-        phone: coerceString(map.contact_phone) || SITE_CONTACT_FOOTER_PHONE,
-        address: coerceString(map.contact_address) || SITE_CONTACT.address,
+        phone: resolvePublicContactPhone(map.contact_phone),
+        address: resolvePublicContactAddress(map.contact_address),
       },
       social: {
         facebook: coerceString(map.social_facebook),
