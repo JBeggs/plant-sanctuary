@@ -81,22 +81,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               >
                 All
               </Link>
-              <Link
-                href="/products?tags=indoor"
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  selectedTag === 'indoor' ? 'bg-forest-primary text-text-inverse' : 'bg-surface-raised text-text hover:bg-border'
-                }`}
-              >
-                Indoor
-              </Link>
-              <Link
-                href="/products?tags=succulents"
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  selectedTag === 'succulents' ? 'bg-forest-primary text-text-inverse' : 'bg-surface-raised text-text hover:bg-border'
-                }`}
-              >
-                Succulents
-              </Link>
               {categories.map((cat) => (
                 <Link
                   key={cat.id}

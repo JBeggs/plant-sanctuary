@@ -7,7 +7,7 @@ import { getCompany } from '@/lib/company'
 
 const menuItems = [
   { title: 'Plants', href: '/products' },
-  { title: 'Care Guides', href: '/articles' },
+  { title: 'FAQ', href: '/faq' },
   { title: 'About', href: '/about' },
   { title: 'Contact', href: '/contact' },
 ]

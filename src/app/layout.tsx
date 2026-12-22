@@ -3,7 +3,6 @@ import { cookies } from 'next/headers'
 import { Suspense } from 'react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
-import { serverNewsApi } from '@/lib/api-server'
 import { AuthProvider } from '@/contexts/AuthContext'
 import { ToastProvider } from '@/contexts/ToastContext'
 import { CartProvider } from '@/contexts/CartContext'
@@ -18,45 +17,16 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner'
 import { themeFontClasses } from '@/lib/theme-fonts'
+import { buildRootMetadata } from '@/lib/site-metadata'
+import { getCompany } from '@/lib/company'
 
 async function generateMetadata(): Promise<Metadata> {
   try {
-    const settings = await serverNewsApi.siteSettings.list() as any
-    const settingsArray = Array.isArray(settings) ? settings : (settings?.results || [])
-    
-    function tryParseJSON(value: string) {
-      try {
-        return JSON.parse(value)
-      } catch {
-        return value
-      }
-    }
-
-    const settingsMap = settingsArray.reduce((acc: Record<string, any>, setting: any) => ({
-      ...acc,
-      [setting.key]: tryParseJSON(setting.value)
-    }), {})
-    
-    const siteName = settingsMap.site_name || 'Plant Sanctuary'
-    const tagline = settingsMap.site_tagline || 'Plants & Care'
-    const description = settingsMap.site_description || 'Discover beautiful plants and expert care guides. Bring nature home with Plant Sanctuary.'
-    
-    return {
-      title: `${siteName} | ${tagline}`,
-      description,
-      icons: { icon: '/favicon.avif' },
-      openGraph: {
-        title: `${siteName} | ${tagline}`,
-        description,
-        type: 'website',
-      },
-    }
+    const company = await getCompany()
+    const ogPath = company.ogImageUrl || company.logoUrl || '/logo.webp'
+    return buildRootMetadata(ogPath.startsWith('http') ? ogPath : '/logo.webp')
   } catch {
-    return {
-      title: 'Plant Sanctuary | Plants & Care',
-      description: 'Discover beautiful plants and expert care guides. Bring nature home with Plant Sanctuary.',
-      icons: { icon: '/favicon.avif' },
-    }
+    return buildRootMetadata()
   }
 }
 

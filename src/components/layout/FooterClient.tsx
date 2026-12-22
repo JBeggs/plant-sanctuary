@@ -31,7 +31,9 @@ export default function FooterClient({ company, menuItems }: FooterClientProps) 
                 {company.name}
               </span>
             </Link>
-            <p className="text-on-brand-muted mb-4">{company.description}</p>
+            <p className="text-on-brand-muted mb-4">
+              {company.description || 'Plants & pots, delivered across South Africa.'}
+            </p>
             <div className="flex space-x-4">
               {social.facebook && (
                 <a href={social.facebook} target="_blank" rel="noopener noreferrer" className="text-on-brand-muted hover:text-forest-accent transition-colors">
@@ -100,8 +102,7 @@ export default function FooterClient({ company, menuItems }: FooterClientProps) 
             </div>
 
             <div className="mt-6">
-              <h4 className="font-semibold text-sm mb-2">Secure Payments</h4>
-              <p className="text-on-brand-muted text-sm">Powered by Yoco</p>
+              <p className="text-on-brand-muted text-sm">Secure Payments · Powered by Yoco</p>
             </div>
           </div>
         </div>

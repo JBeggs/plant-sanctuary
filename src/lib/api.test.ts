@@ -3,7 +3,7 @@
  * Uses mocked fetch; aligns with Django API response shapes
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { authApi, apiClient, newsApi } from './api';
+import { authApi, apiClient, ecommerceApi, newsApi } from './api';
 
 const API_BASE = 'http://localhost:8000/api';
 const COMPANY_SLUG = 'plant-sanctuary';
@@ -227,6 +227,43 @@ describe('apiClient', () => {
         })
       );
     });
+  });
+});
+
+describe('ecommerceApi checkout', () => {
+  beforeEach(() => {
+    authApi.logout();
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it('getByNumber requests sync_payment when asked', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(createMockResponse({ order_number: 'PS-9' }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await ecommerceApi.orders.getByNumber('PS-9', { syncPayment: true });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      `${API_BASE}/v1/orders/number/PS-9/?sync_payment=1`,
+      expect.objectContaining({ method: 'GET' }),
+    );
+  });
+
+  it('createCheckout POSTs Yoco return URLs', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(createMockResponse({ redirectUrl: 'https://pay.yoco.com/x' }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await ecommerceApi.payments.createCheckout('order-uuid', {
+      success_url: 'https://plant-sanctuary.vercel.app/checkout/success?orderId=PS-1',
+      cancel_url: 'https://plant-sanctuary.vercel.app/checkout?cancelled=1',
+      failure_url: 'https://plant-sanctuary.vercel.app/checkout/success?orderId=PS-1&payment=failed',
+    });
+
+    const postInit = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    const parsed = JSON.parse(String(postInit.body)) as Record<string, string>;
+    expect(parsed.order_id).toBe('order-uuid');
+    expect(parsed.success_url).toContain('orderId=PS-1');
+    expect(parsed.cancel_url).toContain('checkout?cancelled=1');
   });
 });
 

@@ -7,6 +7,12 @@ import { ecommerceApi } from '@/lib/api'
 import { useAuth } from '@/contexts/AuthContext'
 import { useToast } from '@/contexts/ToastContext'
 import { Cart } from '@/lib/types'
+import {
+  buildYocoCheckoutRequestBody,
+  getCartOrderTotal,
+  isBelowMinimumOrderTotal,
+  minimumOrderErrorMessage,
+} from '@/lib/checkout-yoco'
 import { ArrowLeft, CreditCard, Truck, Shield, Lock, Phone } from 'lucide-react'
 
 export default function CheckoutPage() {
@@ -76,6 +82,12 @@ export default function CheckoutPage() {
     setProcessing(true)
 
     try {
+      const orderTotal = getCartOrderTotal(cart)
+      if (isBelowMinimumOrderTotal(orderTotal)) {
+        showError(minimumOrderErrorMessage())
+        return
+      }
+
       // Create order from cart using the correct backend format
       const order = await ecommerceApi.checkout.initiate({
         customer: {
@@ -107,8 +119,13 @@ export default function CheckoutPage() {
         return
       }
 
-      // Create Yoco checkout for orders <= 2000
-      const checkout = await ecommerceApi.payments.createCheckout(order.id) as any
+      const orderNumber = String(order.order_number || order.id)
+      const yocoBody = buildYocoCheckoutRequestBody(String(order.id), orderNumber)
+      const checkout = await ecommerceApi.payments.createCheckout(order.id, {
+        success_url: yocoBody.success_url,
+        cancel_url: yocoBody.cancel_url,
+        failure_url: yocoBody.failure_url,
+      }) as any
 
       if (checkout.redirectUrl) {
         // Redirect to Yoco payment page
@@ -132,6 +149,10 @@ export default function CheckoutPage() {
       setProcessing(false)
     }
   }
+
+  const orderTotal = getCartOrderTotal(cart)
+  const belowMinimum = isBelowMinimumOrderTotal(orderTotal)
+  const isHighValueOrder = orderTotal > 2000
 
   if (loading) {
     return (
@@ -333,14 +354,23 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
+                {belowMinimum && (
+                  <p
+                    className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+                    role="alert"
+                  >
+                    {minimumOrderErrorMessage()}
+                  </p>
+                )}
+
                 {/* Payment Button */}
                 <button
                   type="submit"
-                  disabled={processing}
+                  disabled={processing || belowMinimum}
                   data-cy="checkout-submit"
-                  className="btn btn-primary w-full mt-6 py-3"
+                  className="btn btn-primary w-full mt-6 py-3 min-h-11"
                 >
-                  {Number(cart?.total || cart?.subtotal || 0) > 2000 ? (
+                  {isHighValueOrder ? (
                     <>
                       <Phone className="w-5 h-5 mr-2" />
                       {processing ? 'Processing...' : 'Place Order'}

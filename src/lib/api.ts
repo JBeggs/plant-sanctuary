@@ -906,6 +906,10 @@ export const ecommerceApi = {
     list: (params?: { status?: string; page?: number; limit?: number }) =>
       apiClient.get('/v1/orders/', params),
     get: (id: string) => apiClient.get(`/v1/orders/${id}/`),
+    getByNumber: (orderNumber: string, options?: { syncPayment?: boolean }) =>
+      apiClient.get(`/v1/orders/number/${encodeURIComponent(orderNumber)}/`, {
+        sync_payment: options?.syncPayment ? 1 : undefined,
+      }),
     create: (data: any) => apiClient.post('/v1/orders/', data),
     update: (id: string, data: any) => apiClient.patch(`/v1/orders/${id}/`, data),
     createShipment: (orderId: string) =>
@@ -950,8 +954,14 @@ export const ecommerceApi = {
 
   // Yoco payment integration
   payments: {
-    createCheckout: (orderId: string) =>
-      apiClient.post(`/v1/payments/yoco/checkout/`, { order_id: orderId }),
+    createCheckout: (
+      orderId: string,
+      returnUrls?: { success_url: string; cancel_url: string; failure_url: string },
+    ) =>
+      apiClient.post(`/v1/payments/yoco/checkout/`, {
+        order_id: orderId,
+        ...(returnUrls ?? {}),
+      }),
     verifyPayment: (checkoutId: string) =>
       apiClient.get(`/v1/payments/yoco/verify/${checkoutId}/`),
   },

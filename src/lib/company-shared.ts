@@ -1,3 +1,6 @@
+import { SITE_CONTACT, SITE_CONTACT_FOOTER_PHONE } from '@/lib/site-contact'
+import { STOREFRONT } from '@/lib/storefront-copy'
+
 export interface Company {
   name: string
   tagline: string
@@ -19,12 +22,16 @@ export interface Company {
 
 export const FALLBACK_COMPANY: Company = {
   name: 'Plant Sanctuary',
-  tagline: 'Plants & Care',
-  description: 'Discover beautiful plants and expert care guides. Bring nature home with Plant Sanctuary.',
+  tagline: STOREFRONT.tagline,
+  description: STOREFRONT.footerDescription,
   logoUrl: null,
   heroImageUrl: null,
   ogImageUrl: null,
-  contact: { email: '', phone: '', address: '' },
+  contact: {
+    email: SITE_CONTACT.email,
+    phone: SITE_CONTACT_FOOTER_PHONE,
+    address: SITE_CONTACT.address,
+  },
   social: { facebook: '', twitter: '', instagram: '' },
 }
 

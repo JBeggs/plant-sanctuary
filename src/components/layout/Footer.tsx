@@ -3,9 +3,8 @@ import FooterClient from './FooterClient'
 
 const menuItems = [
   { title: 'Products', href: '/products' },
-  { title: 'Articles', href: '/articles' },
   { title: 'About', href: '/about' },
-  { title: 'Testing', href: '/testing' },
+  { title: 'FAQ', href: '/faq' },
 ]
 
 export async function Footer() {
